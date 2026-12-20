@@ -21,10 +21,10 @@ def load(file):
 
 def paint(file,key,palette,target):
     m=load(file)
-    ids=assign(m,key,palette)
+    ids=assign(m,key,palette,limit=len(m.paths))
     with open(target,'xb') as stream:
         np.savez_compressed(stream,vertices=m.vertices,faces=m.faces,colors=ids,lock=key)
-    with np.load(target) as d:verify_export(m,key,palette,d['vertices'],d['faces'],d['colors'])
+    with np.load(target) as d:verify_export(m,key,palette,d['vertices'],d['faces'],d['colors'],limit=len(m.paths))
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)

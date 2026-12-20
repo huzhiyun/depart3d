@@ -1,5 +1,6 @@
 numpy
 scipy
-trimesh
+trimesh>=4.5
 networkx
 lxml
+manifold3d>=3.3

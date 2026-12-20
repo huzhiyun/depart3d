@@ -131,6 +131,6 @@ def assign(m,lock,mapping,limit=4):
     require(all(isinstance(s,str) and s for s in mapping.values()) and len(set(mapping.values()))<=limit,'invalid palette')
     return np.array([mapping[k] for k in m.paths])[m.region]
 
-def verify_export(m,lock,mapping,v,f,colors):
+def verify_export(m,lock,mapping,v,f,colors,limit=4):
     require(np.array_equal(m.faces,f) and m.vertices.shape==v.shape and np.max(abs(m.vertices-v))<1e-5,'geometry mismatch')
-    require(np.array_equal(colors,assign(m,lock,mapping)),'paint mismatch')
+    require(np.array_equal(colors,assign(m,lock,mapping,limit=limit)),'paint mismatch')
